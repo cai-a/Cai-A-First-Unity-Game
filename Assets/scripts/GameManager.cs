@@ -43,7 +43,7 @@ public class GameManager : MonoBehaviour
 
         Debug.Log("Game State: Dead");
     }
-    
+    // added int line for highscore
     public void RestartGame()
     {
         SceneManager.LoadScene(SceneManager.GetActiveScene().name);
