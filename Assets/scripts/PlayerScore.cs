@@ -41,21 +41,23 @@ public class PlayerScore : MonoBehaviour
     {
         if (score > highScore)
         {
-            highScore = score;
-            PlayerPrefs.SetInt(HighScoreKey, highScore);
-            PlayerPrefs.Save();
-            highScoreText.text = "High Score: " + highScore;
+            SaveCurrentScoreAsRecord();
         }
         return highScore;
     }
 
     public void ResetRecord()
     {
+        SaveCurrentScoreAsRecord();
+    }
+
+    private void SaveCurrentScoreAsRecord()
+    {
         highScore = score;
         PlayerPrefs.SetInt(HighScoreKey, highScore);
         PlayerPrefs.Save();
         highScoreText.text = "High Score: " + highScore;
+    
     }
-
 
 }
