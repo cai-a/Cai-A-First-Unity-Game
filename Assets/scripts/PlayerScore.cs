@@ -11,11 +11,28 @@ public class PlayerScore : MonoBehaviour
     public TMP_Text winText;
     public GameManager gameManager;
     private const string HighScoreKey = "HighScore";
+    [SerializeField] private TMP_Text newRecordText;
+    [SerializeField] private float messageDuration = 2f;
+
+    private float messageTimeRemaining;
 
     private void Start()
     {
         highScore = PlayerPrefs.GetInt(HighScoreKey, 0);
         highScoreText.text = "High Score: " + highScore;
+        newRecordText.gameObject.SetActive(false);
+    }
+
+    private void Update()
+    {
+        if (messageTimeRemaining > 0f)
+        {
+            messageTimeRemaining -= Time.deltaTime;
+            if (messageTimeRemaining <= 0f)
+            {
+                newRecordText.gameObject.SetActive(false);
+            }
+        }
     }
     public void AddPoint()
     {
@@ -42,6 +59,8 @@ public class PlayerScore : MonoBehaviour
         if (score > highScore)
         {
             SaveCurrentScoreAsRecord();
+            newRecordText.gameObject.SetActive(true);
+            messageTimeRemaining = messageDuration;
         }
     }
 
@@ -56,7 +75,6 @@ public class PlayerScore : MonoBehaviour
         PlayerPrefs.SetInt(HighScoreKey, highScore);
         PlayerPrefs.Save();
         highScoreText.text = "High Score: " + highScore;
-    
     }
 
 }
