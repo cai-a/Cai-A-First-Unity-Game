@@ -48,4 +48,14 @@ public class PlayerScore : MonoBehaviour
         }
         return highScore;
     }
+
+    public void ResetRecord()
+    {
+        highScore = score;
+        PlayerPrefs.SetInt(HighScoreKey, highScore);
+        PlayerPrefs.Save();
+        highScoreText.text = "High Score: " + highScore;
+    }
+
+
 }
