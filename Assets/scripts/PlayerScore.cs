@@ -37,13 +37,12 @@ public class PlayerScore : MonoBehaviour
         }
     }
 
-    public int StoreHighScore()
+    private void StoreHighScore()
     {
         if (score > highScore)
         {
             SaveCurrentScoreAsRecord();
         }
-        return highScore;
     }
 
     public void ResetRecord()
