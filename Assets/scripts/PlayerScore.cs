@@ -60,7 +60,7 @@ public class PlayerScore : MonoBehaviour
         {
             SaveCurrentScoreAsRecord();
             newRecordText.gameObject.SetActive(true);
-            messageTimeRemaining = messageDuration;
+            messageTimeRemaining = Mathf.Max(1f, messageDuration);
         }
     }
 
