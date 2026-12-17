@@ -6,9 +6,11 @@ public class PlayerScore : MonoBehaviour
     public int score = 0;
     public int winScore = 5;
     public int highScore = 0;
+    private bool IsLastCollectible => score == winScore - 1;
     public TMP_Text highScoreText;
     public TMP_Text scoreText;
     public TMP_Text winText;
+    public TMP_Text lastToCollectText;
     public GameManager gameManager;
     private const string HighScoreKey = "HighScore";
     [SerializeField] private TMP_Text newRecordText;
@@ -21,6 +23,7 @@ public class PlayerScore : MonoBehaviour
         highScore = PlayerPrefs.GetInt(HighScoreKey, 0);
         highScoreText.text = "High Score: " + highScore;
         newRecordText.gameObject.SetActive(false);
+        lastToCollectText.gameObject.SetActive(IsLastCollectible);
     }
 
     private void Update()
@@ -32,6 +35,11 @@ public class PlayerScore : MonoBehaviour
             {
                 newRecordText.gameObject.SetActive(false);
             }
+        }
+
+        if (gameManager.currentState != GameManager.GameState.Playing)
+        {
+            lastToCollectText.gameObject.SetActive(false);
         }
     }
     public void AddPoint()
@@ -52,6 +60,11 @@ public class PlayerScore : MonoBehaviour
             gameManager.WinGame();
             winText.gameObject.SetActive(true);
         }
+
+
+        lastToCollectText.gameObject.SetActive(IsLastCollectible);
+        
+
     }
 
     private void StoreHighScore()
